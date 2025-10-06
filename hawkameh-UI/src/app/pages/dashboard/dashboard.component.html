@@ -1,0 +1,86 @@
+<div class="container mx-auto py-4 space-y-6">
+
+  <!-- الصف الأول: 3 بطاقات في 3 أعمدة -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <!-- بطاقة بيانات الشركة -->
+    <div class="bg-white shadow-sm rounded-lg p-4">
+      <h5 class="text-lg font-semibold mb-2">تفاصيل الشركة</h5>
+      <p>الاسم: {{ company.name }}</p>
+      <p>العمر: <span class="text-white rounded px-2" style="background-color: #bc8835;">{{ company.age }}</span></p>
+      <p>النوع: {{ company.type }}</p>
+    </div>
+
+    <!-- بطاقة مجلس الإدارة -->
+<!-- بطاقة مجلس الإدارة -->
+<div class="bg-white shadow-sm rounded-lg p-4">
+  <h5 class="text-lg font-semibold mb-2">مجلس الإدارة</h5>
+  <p>
+    عدد أعضاء المجلس: 
+    <span class="text-white rounded px-2" style="background-color: #bc8835;">
+      {{ board.members }}
+    </span>
+  </p>
+  <p>
+    تاريخ بدء الاجتماع: 
+    <span class="text-white rounded px-2" style="background-color: #bc8835;">
+      {{ board.start }}
+    </span>
+  </p>
+  <p>
+    تاريخ انتهاء الاجتماع: 
+    <span class="text-white rounded px-2" style="background-color: #bc8835;">
+      {{ board.end }}
+    </span>
+  </p>
+</div>
+
+
+    <!-- بطاقة رأس المال المدفوع -->
+    <div class="bg-white shadow-sm rounded-lg p-4 text-center">
+      <h5 class="text-lg font-semibold mb-2">رأس المال المدفوع</h5>
+      <p>رأس المال المسجل: {{ capital.registered }}</p>
+      <p>عدد الأسهم: {{ capital.shares }}</p>
+      <div class="w-24 h-24 mx-auto rounded-full border-4 border-primary-500 flex items-center justify-center text-lg font-bold"
+           [style.--percent]="capital.ratio">
+        {{ capital.ratio }}%
+      </div>
+    </div>
+  </div>
+
+  <!-- الصف الثاني: بطاقتان في عمودين -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <!-- بطاقة نسبة المستثمرين -->
+    <div class="bg-white shadow-sm rounded-lg p-4">
+      <h5 class="text-lg font-semibold mb-2">نسبة المستثمرين</h5>
+  <div class="chart-wrapper w-64 h-64 mx-auto"> <!-- حجم أصغر -->
+        <canvas baseChart
+                [data]="pieChartData"
+                [type]="pieChartType"
+                [options]="pieChartOptions">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- بطاقة الإيرادات مع الزمن -->
+    <div class="bg-white shadow-sm rounded-lg p-4">
+      <h5 class="text-lg font-semibold mb-2">سلسلة الإيرادات الزمنية</h5>
+      <div class="chart-wrapper">
+        <canvas baseChart
+                [data]="lineChartData"
+                [type]="'line'"
+                [options]="lineChartOptions">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصف الثالث: بطاقة الاتصال كاملة العرض -->
+  <div class="bg-white shadow-sm rounded-lg p-4 text-center">
+    <h5 class="text-lg font-semibold mb-2">اتصل بنا</h5>
+    <p>البريد الإلكتروني: {{'info@example.com'}}</p>
+    <p>الهاتف 1: +1234567890</p>
+    <p>الهاتف 2: +0987654321</p>
+    <p>العنوان: 123 شارع الرئيسي، المدينة، الدولة</p>
+  </div>
+
+</div>

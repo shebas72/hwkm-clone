@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.saudi.common.grpc";
+option java_outer_classname = "AuthServiceProto";
+
+package auth;
+
+// Request to validate user roles
+message UserRolesRequest {
+  string user_id = 1;
+}
+
+// Response with roles of the user
+message UserRolesResponse {
+  repeated string roles = 1;
+}
+
+// gRPC service exposed by auth-service
+service AuthService {
+  // Get roles for a specific user
+  rpc GetUserRoles(UserRolesRequest) returns (UserRolesResponse);
+}

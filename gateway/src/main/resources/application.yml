@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/auth/**
+        - id: company
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/company/**
+      filter:
+        json-to-grpc:
+          enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000 # Spring Authorization Server
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty: DEBUG
+    org.springframework.security: DEBUG
+    com.saudi.gateway: DEBUG
+    com.saudi.common.security: DEBUG

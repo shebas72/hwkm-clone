@@ -1,0 +1,42 @@
+server:
+  port: 9000
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+  datasource:
+    url: jdbc:postgresql://localhost:5432/authServer
+    username: keycloak
+    password: keycloak
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+authserver:
+  issuer-url: http://localhost:9000
+  keystore:
+    path: auth-server/src/main/resources/keystore.p12
+    password: H@awKAm@a
+    alias: jwt-signing-key
+  client:
+    client-id: hawkama-client
+    client-secret: secret
+    redirect-uri: http://localhost:4200/login/oauth2/code/hawkama-client
+    scopes:
+      - openid
+      - profile
+  token:
+    access-token-ttl-minutes: 5
+    refresh-token-ttl-hours: 1

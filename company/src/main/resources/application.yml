@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/appdb
+    username: keycloak
+    password: keycloak
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+server:
+  port: 8083
+
+keycloak:
+  realm: my-realm
+  auth-server-url: http://localhost:9292
+  resource: hawkama-app
+  credentials:
+    secret: BqkyXYQ7h5HrZkEMvEcSTJ21F6TR8pXI
+  # optional, enable for role mapping if needed
+  principal-attribute: preferred_username
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # public key or JWK set URL from Keycloak
+          jwk-set-uri: http://localhost:9292/realms/my-realm/protocol/openid-connect/certs
+
+logging:
+  level:
+    org.springframework.security: DEBUG

@@ -1,0 +1,62 @@
+/* Custom styles for Hawkama login page */
+.login-pf body {
+    background: linear-gradient(to right, #1a3c34, #2a5c54);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+.login-pf-page {
+    max-width: 500px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#kc-header-wrapper {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#kc-header-wrapper::before {
+    content: url('images/logo.png');
+    display: block;
+    margin-bottom: 10px;
+}
+
+.login-pf-page .card-pf {
+    background: transparent;
+    border: none;
+}
+
+#kc-form-login input[type="text"], #kc-form-login input[type="password"] {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+#kc-form-login button {
+    background-color: #1a3c34;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#kc-form-login button:hover {
+    background-color: #2a5c54;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
